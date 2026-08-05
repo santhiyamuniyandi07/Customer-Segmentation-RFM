@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Segmentation Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="upload-container">
+
+        <h1>📊 Customer Segmentation Dashboard</h1>
+
+        <p>
+            Upload your Online Retail CSV dataset and perform
+            <b>RFM (Recency, Frequency, Monetary)</b> Analysis
+            to identify valuable customer segments.
+        </p>
+
+        <form id="uploadForm"
+              action="/analyze"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="file-box">
+
+                <h3>📂 Select Dataset</h3>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    name="file"
+                    accept=".csv"
+                    required>
+
+                <br><br>
+
+                <p id="fileName">
+                    No file selected
+                </p>
+
+            </div>
+
+            <br>
+
+            <button
+                id="analyzeBtn"
+                class="analyze-btn"
+                type="submit">
+
+                🔍 Analyze Dataset
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+/* ===========================
+   Global
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===========================
+   Animated Background
+=========================== */
+
+body{
+    background:linear-gradient(-45deg,#4facfe,#00f2fe,#43e97b,#38f9d7);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+    min-height:100vh;
+    padding:40px;
+}
+
+@keyframes gradientBG{
+
+0%{
+    background-position:0% 50%;
+}
+
+50%{
+    background-position:100% 50%;
+}
+
+100%{
+    background-position:0% 50%;
+}
+
+}
+
+/* ===========================
+   Main Card
+=========================== */
+
+.card{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    background:rgba(255,255,255,0.95);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    backdrop-filter:blur(8px);
+}
+
+/* ===========================
+   Upload Page
+=========================== */
+
+.upload-container{
+    width:650px;
+    margin:60px auto;
+    background:rgba(255,255,255,0.95);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.upload-container h1{
+    color:#2c3e50;
+    margin-bottom:15px;
+}
+
+.upload-container p{
+    color:#555;
+    margin-bottom:25px;
+}
+
+.file-box{
+    border:3px dashed #3498db;
+    border-radius:15px;
+    padding:30px;
+    background:#f8fcff;
+    margin-bottom:20px;
+}
+
+.file-box:hover{
+    border-color:#2ecc71;
+    background:#eefcff;
+}
+
+input[type=file]{
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+button,
+.analyze-btn,
+a{
+
+    display:inline-block;
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-size:16px;
+    text-decoration:none;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+button:hover,
+.analyze-btn:hover,
+a:hover{
+
+    background:#2980b9;
+    transform:translateY(-3px);
+
+}
+
+/* ===========================
+   Headings
+=========================== */
+
+h1{
+    text-align:center;
+    font-size:40px;
+    color:#2c3e50;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#2980b9;
+    margin:25px 0 15px;
+}
+
+h3{
+    color:#34495e;
+    margin-bottom:10px;
+}
+
+/* ===========================
+   Paragraph
+=========================== */
+
+p{
+    font-size:17px;
+    color:#444;
+    margin:8px 0;
+}
+
+/* ===========================
+   Horizontal Line
+=========================== */
+
+hr{
+    border:none;
+    border-top:1px solid #ddd;
+    margin:25px 0;
+}
+
+/* ===========================
+   List
+=========================== */
+
+ul{
+    margin-left:25px;
+}
+
+li{
+    margin:8px 0;
+}
+
+/* ===========================
+   KPI Cards
+=========================== */
+
+.kpi-container{
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:20px;
+
+}
+
+.kpi-card{
+
+    flex:1;
+    min-width:220px;
+    background:linear-gradient(135deg,#3498db,#6dd5fa);
+    color:white;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    transition:.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+
+}
+
+.kpi-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.kpi-card h3{
+
+    color:white;
+
+}
+
+.kpi-card p{
+
+    color:white;
+    font-size:26px;
+    font-weight:bold;
+
+}
+
+/* ===========================
+   Tables
+=========================== */
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+
+}
+
+table th{
+
+    background:#3498db;
+    color:white;
+    padding:12px;
+
+}
+
+table td{
+
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+
+}
+
+table tr:nth-child(even){
+
+    background:#f7fbff;
+
+}
+
+table tr:hover{
+
+    background:#e9f7ff;
+
+}
+
+/* ===========================
+   Chart
+=========================== */
+
+.chart-container{
+
+    width:350px;
+    height:350px;
+    margin:25px auto;
+
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+footer{
+
+    margin-top:30px;
+    text-align:center;
+    color:#555;
+
+}

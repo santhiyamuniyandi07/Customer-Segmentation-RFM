@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Customer Segmentation Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>📊 Customer Segmentation Dashboard</h1>
+
+    <hr>
+
+    <!-- Dataset Information -->
+    <h2>📁 Dataset Information</h2>
+
+    <p><b>File Name :</b> {{ filename }}</p>
+    <p><b>Total Rows :</b> {{ rows }}</p>
+    <p><b>Total Columns :</b> {{ columns }}</p>
+
+    <h3>Column Names</h3>
+
+    <ul>
+        {% for col in column_names %}
+        <li>{{ col }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <!-- Data Cleaning -->
+    <h2>🧹 Data Cleaning Summary</h2>
+
+    <p><b>Rows After Cleaning :</b> {{ cleaned_rows }}</p>
+
+    <hr>
+
+    <!-- KPI Cards -->
+    <h2>📈 RFM Summary</h2>
+
+    <div class="kpi-container">
+
+        <div class="kpi-card">
+            <h3>Total Customers</h3>
+            <p>{{ total_customers }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Average Spending</h3>
+            <p>{{ avg_spending }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Highest Spending</h3>
+            <p>{{ highest_spending }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Best Customer ID</h3>
+            <p>{{ best_customer }}</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- Customer Segment Summary -->
+    <h2>👥 Customer Segment Summary</h2>
+
+    {{ segment_table | safe }}
+
+    <hr>
+
+    <!-- Top Customers -->
+    <h2>🏆 Top 10 Customers</h2>
+
+    {{ table | safe }}
+
+    <hr>
+
+    <!-- Pie Chart -->
+    <h2 style="text-align:center;">🥧 Customer Segment Distribution</h2>
+
+    <div class="chart-container">
+        <canvas id="segmentChart"></canvas>
+    </div>
+
+    <hr>
+
+    <!-- Business Insights -->
+    <h2>💡 Business Insights</h2>
+
+    <ul>
+        <li><b>Champion Customers:</b> Highly valuable customers who generate maximum revenue.</li>
+        <li><b>Loyal Customers:</b> Frequently purchase and remain loyal to the business.</li>
+        <li><b>Potential Loyalists:</b> Can become loyal customers through personalized offers.</li>
+        <li><b>Needs Attention:</b> Customers who need targeted promotional campaigns.</li>
+        <li><b>At Risk Customers:</b> Require immediate engagement to reduce customer churn.</li>
+    </ul>
+
+    <hr>
+
+    <div style="text-align:center;">
+        <a href="/">📂 Upload New Dataset</a>
+    </div>
+
+    <footer>
+        <hr>
+        <p><b>Developed by Santhiya Muniyandi</b></p>
+        <p>B.Sc Artificial Intelligence & Machine Learning</p>
+        <p>Customer Segmentation Dashboard using RFM Analysis</p>
+    </footer>
+
+</div>
+
+<script>
+
+const labels = {{ labels | tojson }};
+const values = {{ values | tojson }};
+
+new Chart(document.getElementById("segmentChart"), {
+
+    type: "pie",
+
+    data: {
+        labels: labels,
+
+        datasets: [{
+            data: values,
+
+            backgroundColor: [
+                "#3498db",
+                "#2ecc71",
+                "#f39c12",
+                "#9b59b6",
+                "#e74c3c"
+            ],
+
+            borderColor: "#ffffff",
+            borderWidth: 2
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: {
+                    boxWidth: 15,
+                    font: {
+                        size: 12
+                    }
+                }
+            }
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>
